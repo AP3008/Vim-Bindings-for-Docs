@@ -2,14 +2,39 @@
   "name": "Vim for Docs",
   "version": "1.0.0",
   "manifest_version": 3,
+  "description": "Adds Vim-style modal editing to Google Docs",
   "permissions": ["storage"],
   "action": {
-    "default_popup": "hello.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "vim-icon.png",
+      "48": "vim-icon.png",
+      "128": "vim-icon.png"
+    }
+  },
+  "icons": {
+    "16": "vim-icon.png",
+    "48": "vim-icon.png",
+    "128": "vim-icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-vim": {
+      "suggested_key": {
+        "default": "Alt+V",
+        "mac": "Alt+V"
+      },
+      "description": "Toggle Vim mode on/off"
+    }
   },
   "content_scripts": [
     {
       "matches": ["https://docs.google.com/document/d/*"],
-      "js": ["content.js"]
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
     }
   ]
 }
