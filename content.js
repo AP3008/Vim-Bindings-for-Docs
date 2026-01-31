@@ -11,7 +11,10 @@
     enabled: true,        // Master toggle
     mode: 'NORMAL',       // NORMAL | INSERT | VISUAL
     targetIframe: null,   // Cached reference to docs iframe
-    hud: null             // HUD element reference
+    hud: null,            // HUD element reference
+    keysDisplay: null,    // Keys display element
+    keyBuffer: '',        // Buffer of pressed keys
+    keyTimeout: null      // Timeout to clear key buffer
   };
 
   const MODES = {
@@ -115,6 +118,11 @@
     // Always allow modifier keys through (Cmd, Ctrl, Alt combos)
     if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+    // Show key press in HUD (only for relevant modes)
+    if (State.mode === MODES.NORMAL || State.mode === MODES.VISUAL) {
+      showKeyPress(e.key);
+    }
+
     switch (State.mode) {
       case MODES.NORMAL:
         handleNormalMode(e);
@@ -189,6 +197,7 @@
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
+      showKeyPress(e.key);
       setMode(MODES.NORMAL);
       return;
     }
@@ -305,6 +314,7 @@
   function setMode(newMode) {
     const oldMode = State.mode;
     State.mode = newMode;
+    clearKeyBuffer(); // Clear keys when switching modes
     updateHUD();
     console.log(`[Vim for Docs] Mode: ${oldMode} -> ${newMode}`);
   }
@@ -315,14 +325,28 @@
 
   function createHUD() {
     // Remove existing HUD if present
-    const existing = document.getElementById('vim-mode-hud');
-    if (existing) existing.remove();
+    const existingContainer = document.getElementById('vim-hud-container');
+    if (existingContainer) existingContainer.remove();
 
+    // Create container
+    const container = document.createElement('div');
+    container.id = 'vim-hud-container';
+
+    // Create mode indicator
     const hud = document.createElement('div');
     hud.id = 'vim-mode-hud';
     hud.textContent = 'NORMAL';
-    document.body.appendChild(hud);
+
+    // Create keys display
+    const keysDisplay = document.createElement('div');
+    keysDisplay.id = 'vim-keys-display';
+
+    container.appendChild(hud);
+    container.appendChild(keysDisplay);
+    document.body.appendChild(container);
+
     State.hud = hud;
+    State.keysDisplay = keysDisplay;
   }
 
   function updateHUD() {
@@ -338,6 +362,51 @@
       State.hud.textContent = State.mode;
       State.hud.classList.add(`mode-${State.mode.toLowerCase()}`);
     }
+  }
+
+  // ============================================
+  // Keys Display
+  // ============================================
+
+  function showKeyPress(key) {
+    if (!State.keysDisplay) return;
+
+    // Clear any existing timeout
+    if (State.keyTimeout) {
+      clearTimeout(State.keyTimeout);
+    }
+
+    // Add key to buffer
+    State.keyBuffer += formatKey(key);
+    State.keysDisplay.textContent = State.keyBuffer;
+
+    // Clear buffer after 1.5 seconds of inactivity
+    State.keyTimeout = setTimeout(() => {
+      clearKeyBuffer();
+    }, 1500);
+  }
+
+  function clearKeyBuffer() {
+    State.keyBuffer = '';
+    if (State.keysDisplay) {
+      State.keysDisplay.textContent = '';
+    }
+  }
+
+  function formatKey(key) {
+    // Format special keys for display
+    const keyMap = {
+      'Escape': '<Esc>',
+      'Enter': '<CR>',
+      'Backspace': '<BS>',
+      'Tab': '<Tab>',
+      ' ': '<Space>',
+      'ArrowUp': '<Up>',
+      'ArrowDown': '<Down>',
+      'ArrowLeft': '<Left>',
+      'ArrowRight': '<Right>'
+    };
+    return keyMap[key] || key;
   }
 
   // ============================================

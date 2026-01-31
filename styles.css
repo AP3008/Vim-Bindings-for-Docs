@@ -1,20 +1,26 @@
 /* styles.css - HUD styling for Vim mode indicator */
 
-#vim-mode-hud {
+#vim-hud-container {
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 9999;
+  user-select: none;
+  pointer-events: none;
+}
+
+#vim-mode-hud {
   padding: 6px 14px;
-  border-radius: 16px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, monospace;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
   color: #ffffff;
-  z-index: 9999;
-  user-select: none;
-  pointer-events: none;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -34,6 +40,25 @@
   background-color: #6b7280;
 }
 
-#vim-mode-hud.hidden {
-  opacity: 0;
+#vim-keys-display {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e5e5e5;
+  background-color: #1e1e1e;
+  min-width: 60px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: opacity 0.15s ease;
+}
+
+#vim-keys-display:empty {
+  opacity: 0.5;
+}
+
+#vim-keys-display:empty::before {
+  content: '--';
+  color: #666;
 }
