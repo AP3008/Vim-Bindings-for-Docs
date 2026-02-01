@@ -1,4 +1,4 @@
-# Basic-Vim-for-Google-Docs
+# Vim Bindings for Docs
 
 ## Project goal
 
@@ -10,7 +10,7 @@ This is a small project that I want to make to work with extension. I've been pl
 
 2. Enter Developers Mode and Load unpacked.
 
-3. Select folder 'Basic-Vim-for-Google-Docs-'
+3. Select folder 'Vim-Bindings-for-Docs'
 
 4. Go to google docs and turn on the extension (manually or Alt+v)
 
@@ -24,5 +24,4 @@ This is a small project that I want to make to work with extension. I've been pl
 
 - Word movement in visual mode 'w', 'b'
 
-**If I continue with this project I will add more features**
-
+**Planning on adding more vim bindings, but just added some really basic features for now**
