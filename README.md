@@ -6,7 +6,7 @@ This is a small project that I want to make to work with extension. I've been pl
 
 ## How to set-up on Chrome
 
-1. Go to [Extensions Tab](chrome://extensions/)
+1. Go to Extensions Tab
 
 2. Enter Developers Mode and Load unpacked.
 
@@ -14,12 +14,14 @@ This is a small project that I want to make to work with extension. I've been pl
 
 4. Go to google docs and turn on the extension (manually or Alt+v)
 
-5. Once active the mode that you are in will appear in the bottom left hand side of the google docs.
+5. Once active, the mode that you are in will appear in the bottom left hand side of the google docs.
 
 ## Features
 
 - 3 Different Vim Modes 'NORMAL', 'VISUAL', 'INSERT'
+
 - Navigation with 'h','j','k','l'
+
 - Word movement in visual mode 'w', 'b'
 
 **If I continue with this project I will add more features**
